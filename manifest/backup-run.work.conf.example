@@ -1,0 +1,44 @@
+{
+    "_comment": "Work laptop: copy to backup-run.conf (or merge backup_path) on corp Mac only. Path = $REPOS_ROOT/zzz/backup-work",
+    "backup_path": "/Users/bsgrigorov/dev/repos/zzz/backup-work",
+    "dotfiles": {
+        ".bashrc": {},
+        ".zshrc": {},
+        ".gitconfig": {},
+        ".inputrc": {},
+        ".viminfo": {},
+        ".profile": {},
+        ".zshenv": {},
+        ".gitignore_global": {},
+        ".zprofile": {},
+        ".config/gh/config.yml": {},
+        ".cursor/mcp.json": {},
+        ".ssh/allowed_signers": {},
+        ".ssh/config": {}
+    },
+    "max_copy_dir_mb": 50,
+    "root-gitignore": [
+        "*/dotfiles/.ssh/*",
+        "!*/dotfiles/.ssh/allowed_signers",
+        "*/dotfiles/.aws/credentials",
+        "*/dotfiles/.codex/auth.json",
+        "*/dotfiles/.npmrc",
+        "*/dotfiles/.zsh_history",
+        "*/secrets/**",
+        "!*/secrets/README.md",
+        "!*/secrets/*.age",
+        ".DS_Store"
+    ],
+    "dotfiles-gitignore": [
+        ".ssh/*",
+        "!.ssh/allowed_signers",
+        ".DS_Store"
+    ],
+    "config_mapping": {
+        "/Users/bsgrigorov/Library/Application Support/Cursor/User/settings.json": "cursor/settings",
+        "/Users/bsgrigorov/Library/Application Support/Cursor/User/keybindings.json": "cursor/keybindings",
+        "/Users/bsgrigorov/Library/Application Support/Cursor/User/snippets": "cursor/snippets",
+        "/Users/bsgrigorov/Library/LaunchAgents": "launchagents"
+    },
+    "lowest_supported_version": "5.3"
+}
