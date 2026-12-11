@@ -29,7 +29,7 @@ Data lands in `~/dev/repos/zzz/backup/<BACKUP_TARGET>/` (`bsgrigorov/backup`, pr
 | Source | Backup path | Notes |
 |--------|-------------|-------|
 | `~/.aws/config` | `dotfiles/.aws/` | **Not** `credentials` |
-| `~/.kube/config` | `dotfiles/.kube/` | Cluster access; private repo only. Prune work contexts on personal Mac after restore. |
+| `~/.kube/config` | `dotfiles/.kube/` | Contexts/clusters only in git — client certs/keys stripped by `sanitize_backup_snapshot.sh`. Re-auth (`tsh`, k3d, etc.) after restore. |
 | `~/.kubech/kubech` | — | **Not backed up** — install via `zsh-env/init.sh` or `git clone` (see zsh-env README). Required for `kt`. |
 | `~/.docker/config.json` | `dotfiles/.docker/` | Uses macOS keychain for auth |
 | `~/.cloudflared/config.yml` | `dotfiles/.cloudflared/` | Ingress only — **not** tunnel credentials or Access env |
@@ -153,7 +153,7 @@ Restore: recreate umbrella dirs from `dev_layout.yaml`, clone from `repos_map.ya
 | Source | Backup path | Notes |
 |--------|-------------|-------|
 | `~/Library/Application Support/Postman/Postman_Config/` | `configs/postman/Postman_Config/` | User/partition prefs |
-| `Postman/storage/settings.json`, `userPartitionData.json` | `configs/postman/storage/` | |
+| `Postman/storage/settings.json`, `userPartitionData.json` | `configs/postman/storage/` | Tokens redacted in `sanitize_backup_snapshot.sh` |
 | Collections / environments | — | **Cloud-synced** — sign in to Postman on new Mac |
 
 ### Manual reference (data repo)

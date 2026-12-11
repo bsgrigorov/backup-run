@@ -337,7 +337,7 @@ secrets_assert_git_safe() {
   local f base
 
   local stage_dir
-  for stage_dir in "$dir/.stage" "$dir/.stage-cursor-auth"; do
+  for stage_dir in "$dir/.stage"; do
     if [[ -d "$stage_dir" ]]; then
       if find "$stage_dir" -type f -print -quit | grep -q .; then
         echo "ERROR: staging dir not cleaned: $stage_dir" >&2

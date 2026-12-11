@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Unified backup entrypoint (sync + extras + one git commit/push).
 #
-# Usage: backup [-s] [--secrets] [--cursor-auth]
-#   (no args)      sync + extras + git (no secrets, no cursor-auth)
+# Usage: backup [-s] [--secrets]
+#   (no args)      sync + extras + git (no secrets)
 #   -s             include sudo sfltool step in extras
 #   --secrets      secrets bundle only (no sync)
-#   --cursor-auth  cursor auth only (no sync; quit Cursor first)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,16 +14,14 @@ source "$ROOT/scripts/_common.sh"
 
 usage() {
     cat <<EOF
-Usage: $(basename "$0") [-s] [--secrets] [--cursor-auth] [-h]
+Usage: $(basename "$0") [-s] [--secrets] [-h]
 
   (no args)      sync dotfiles/configs/packages + extras + git commit/push
   -s             include sudo-only steps in extras (sfltool; prompts if needed)
   --secrets      secrets bundle only → <target>/secrets/bundle.zip.age (+ Drive)
-  --cursor-auth  cursor auth only → <target>/secrets/cursor-auth-bundle.tar.age
   -h             this help
 
-Secrets and cursor-auth never run on plain \`backup\`. Combine flags for both:
-  backup --secrets --cursor-auth
+\`--secrets\` never runs on plain \`backup\`.
 
 Tool repo: $ROOT
 Data repo: \$BACKUP_ROOT (from manifest/backup-run.conf)
@@ -61,12 +58,10 @@ backup_git_publish() {
 
 BACKUP_SUDO=0
 BACKUP_SECRETS=0
-BACKUP_CURSOR_AUTH=0
 while [[ $# -gt 0 ]]; do
     case "$1" in
         -s) BACKUP_SUDO=1; shift ;;
         --secrets) BACKUP_SECRETS=1; shift ;;
-        --cursor-auth) BACKUP_CURSOR_AUTH=1; shift ;;
         -h | --help) usage; exit 0 ;;
         *)
             echo "backup: unknown option: $1" >&2
@@ -88,30 +83,11 @@ if [[ "$BACKUP_ROOT" == "$BACKUP_REPO_ROOT" ]]; then
     exit 1
 fi
 
-if [[ "$BACKUP_SECRETS" -eq 1 || "$BACKUP_CURSOR_AUTH" -eq 1 ]]; then
-    commit_label=""
-    git_paths=()
-
-    if [[ "$BACKUP_SECRETS" -eq 1 ]]; then
-        echo "==> backup: secrets only (target=$BACKUP_TARGET)"
-        "$ROOT/scripts/offsite-secrets.sh" --verify
-        git_paths+=("$BACKUP_ROOT/secrets")
-        commit_label="secrets"
-    fi
-
-    if [[ "$BACKUP_CURSOR_AUTH" -eq 1 ]]; then
-        echo "==> backup: cursor-auth only (target=$BACKUP_TARGET)"
-        "$ROOT/scripts/cursor-auth-backup.sh" --verify
-        git_paths+=("$BACKUP_ROOT/secrets")
-        if [[ -n "$commit_label" ]]; then
-            commit_label="${commit_label}+cursor-auth"
-        else
-            commit_label="cursor-auth"
-        fi
-    fi
-
-    backup_git_publish "$commit_label" "${git_paths[@]}"
-    echo "==> backup: done → ${git_paths[*]}"
+if [[ "$BACKUP_SECRETS" -eq 1 ]]; then
+    echo "==> backup: secrets only (target=$BACKUP_TARGET)"
+    "$ROOT/scripts/offsite-secrets.sh" --verify
+    backup_git_publish "secrets" "$BACKUP_ROOT/secrets"
+    echo "==> backup: done → $BACKUP_ROOT/secrets"
     exit 0
 fi
 

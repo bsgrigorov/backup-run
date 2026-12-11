@@ -33,16 +33,14 @@ uv run backup-run --version
 ## Usage
 
 ```bash
-backup          # sync + extras + git (no secrets, no cursor-auth)
+backup          # sync + extras + git (no secrets)
 backup -s       # same + sudo sfltool in extras
 backup --secrets      # secrets bundle only (monthly)
-backup --cursor-auth  # cursor auth only (quit Cursor first)
-backup --secrets --cursor-auth   # both bundles, no sync
 backup-run --backup-all --skip-git   # sync only (no git)
 ```
 
 Plain `backup` runs: sync → `scripts/backup_extras.sh` → git commit/push.  
-`--secrets` and `--cursor-auth` are opt-in only; both write encrypted `*.age` files under `<BACKUP_TARGET>/secrets/`.
+`--secrets` is opt-in only; it writes `bundle.zip.age` under `<BACKUP_TARGET>/secrets/`.
 
 ## Config
 

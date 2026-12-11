@@ -221,4 +221,7 @@ echo "🔄 backup_extras: dev layout (repo index, skeleton, workspaces)"
 echo "🔄 backup_extras: Postman local config"
 "$SCRIPT_DIR/snapshot_postman.sh"
 
+echo "🔄 backup_extras: sanitize plaintext credentials"
+"$SCRIPT_DIR/sanitize_backup_snapshot.sh"
+
 echo "✅ backup_extras done → $BACKUP_ROOT"

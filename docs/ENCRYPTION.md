@@ -24,7 +24,7 @@ One item per **job**. Do not reuse the backup pipeline passphrase for ad-hoc fil
 
 | Item name | Used for |
 |-----------|----------|
-| **encrypt-drive-backup** | All **backup-run** age output: offsite backup zip, secrets bundle, optional cursor-auth bundle, and (if you refresh them) standalone SSH `.age` on Drive |
+| **encrypt-drive-backup** | All **backup-run** age output: offsite backup zip, secrets bundle, and (if you refresh them) standalone SSH `.age` on Drive |
 | **encrypt-secrets-local** | Ad-hoc `age -p` / `encrypt` skill — recovery codes, one-off exports, anything **outside** backup-run |
 
 **Backup-run default:** 1Password item `encrypt-drive-backup`, field `password`.
@@ -101,10 +101,6 @@ backup --secrets
 ```
 
 Restore: `backup/manual/secrets.md` in the backup data repo.
-
-## Cursor auth bundle
-
-Optional; same **encrypt-drive-backup** passphrase. See [CURSOR-AUTH-BACKUP.md](CURSOR-AUTH-BACKUP.md).
 
 ## Related
 
