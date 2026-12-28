@@ -7,7 +7,7 @@ backup        # daily — no sudo-only steps
 backup -s     # weekly — includes sfltool login items (sudo prompts if needed)
 ```
 
-Data lands in `~/dev/repos/zzz/backup/<BACKUP_TARGET>/` (`bsgrigorov/backup`, private GitHub). `BACKUP_TARGET` comes from `~/.zsh/local.sh` (`macbook-pro-2023`, `mac-consensys`, …). Shared docs stay at `backup/manual/`. The `./backup` script syncs, runs extras, then one commit+push.
+Data lands in `~/dev/repos/zzz/backup/<BACKUP_TARGET>/` (`bsgrigorov/backup`, private GitHub). `BACKUP_TARGET` comes from `~/.zsh/local.sh`. Live personal target: `macbook-pro-2023`. Other machine trees there are archived snapshots (no longer backed up). Work laptops write to `zzz/backup-work`. Shared docs stay at `backup/manual/`. The `./backup` script syncs, runs extras, then one commit+push.
 
 `config_mapping` and `dotfiles` are **allowlists**. Directory copies are also capped by `max_copy_dir_mb` (default 50) so a mistaken large path cannot dump caches into the repo.
 
@@ -48,7 +48,7 @@ Data lands in `~/dev/repos/zzz/backup/<BACKUP_TARGET>/` (`bsgrigorov/backup`, pr
 | `~/.codex/config.toml` | `dotfiles/.codex/` | Model/plugins. **Not** `auth.json` (gitignored if present). |
 | `~/.conductor/settings.toml` | `dotfiles/.conductor/` | Tiny non-secret defaults. |
 | `~/.config/opencode/opencode.jsonc`, `tui.json`, `package.json` | `dotfiles/.config/opencode/` | LiteLLM provider + models via `{env:LITELLM_API_KEY}`. **Not** `node_modules/` or lockfiles. |
-| `~/.pi/agent/models.json`, `settings.json`, `web-search.json` | `dotfiles/.pi/agent/` | LiteLLM custom provider + defaults; pi-web-access workflow. **Not** `auth.json`, `sessions/`, or `skills/` (symlinks to `~/.agents/skills` → `kb/agents`). |
+| `~/.pi/agent/models.json`, `settings.json`, `web-search.json` | `dotfiles/.pi/agent/` | LiteLLM custom provider + defaults; pi-web-access workflow. **Not** `auth.json`, `sessions/`, or `skills/` (symlinks to `~/.agents/skills` → `kb/agents-kit`). |
 
 ### App settings (plist + Application Support)
 
@@ -87,7 +87,7 @@ Plist + `extensions.list` are **not** a full restore. Hotkeys, aliases, snippets
 | **Cloud Sync** (Pro) | Cross-device | Settings → Cloud Sync; still keep a `.rayconfig` backup |
 | **Do not** | Copy `~/.config/raycast/extensions` (415MB) or `raycast-enc.sqlite` | Store installs + encrypted DB; size cap would refuse anyway |
 
-Hooks, rules, skills → **`kb/agents`** (separate repo).
+Hooks, rules, skills → **`kb/agents-kit`** (separate repo).
 
 ### BetterTouchTool restore (important)
 
@@ -185,8 +185,8 @@ Public SSH (`config`, `known_hosts`, `*.pub`) are easy to recreate; private keys
 
 | What | Where instead |
 |------|----------------|
-| Shell config, aliases, crontab | `zsh-env` repo |
-| Cursor/Claude rules, skills, hooks | `kb/agents` |
+| Shell config, aliases | `zsh-env` repo |
+| Cursor/Claude rules, skills, hooks | `kb/agents-kit` |
 | MCP tokens / API keys in `mcp.json` | Prefer env/1P — current file has none; do not commit secrets |
 | `~/.zsh_history` | Too sensitive (tokens in commands); not in manifest |
 | `~/.npmrc`, `~/.netrc` | `<target>/secrets/bundle.zip.age` (+ Drive) — **procedure:** `backup/manual/secrets.md` |
@@ -206,7 +206,7 @@ Public SSH (`config`, `known_hosts`, `*.pub`) are easy to recreate; private keys
 ## Manual before migration
 
 1. Run `backup` or `backup -s`
-2. Push `kb/agents`, `zsh-env`, and any active project repos
+2. Push `kb/agents-kit`, `zsh-env`, and any active project repos
 3. Copy `zsh-env/shell/secret/` to 1Password
 4. Confirm SSH + GPG backups per `backup/manual/ssh.md` and `backup/manual/gpg.md` (1P items present; Drive `.age` refreshed)
 5. Run `backup --secrets` (or `offsite-secrets.sh --with-gpg`) on each Mac — see `backup/manual/secrets.md`

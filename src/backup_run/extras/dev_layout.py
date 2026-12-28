@@ -192,9 +192,8 @@ def build_layout(dev_root: Path, repos_root: Path, out_path: Path) -> None:
             "repos_top_level": _top_level(repos_root),
             "repos_children": repos_children,
             "worktree_bases": {
-                "consensys": "consensys/worktrees/<repo>--<branch>/",
+                "work": "work/worktrees/<repo>--<branch>/",
                 "synkube": "synkube/synkube.worktrees/<repo>--<branch>/",
-                "metamask": "metamask/metamask-mobile.worktrees/<slug>/",
                 "default": "ephemeral/worktrees/<repo>--<branch>/",
             },
         },

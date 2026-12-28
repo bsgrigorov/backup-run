@@ -7,7 +7,7 @@ Git-integrated macOS backup orchestrator. Fork of [shallow-backup](https://githu
 | Path | Role |
 |------|------|
 | `~/dev/repos/zzz/backup-run` | This repo — tool, manifest, shell extras |
-| `~/dev/repos/zzz/backup` | Data repo — `mac-consensys/`, `macbook-pro-2023/`, … plus shared `manual/` (private git) |
+| `~/dev/repos/zzz/backup` | Data repo — live personal target `macbook-pro-2023/`, archived machine trees, plus shared `manual/` (private git). Work laptops use `zzz/backup-work`. |
 
 Machine slug: `BACKUP_TARGET` in `~/.zsh/local.sh` (same file as zsh-env). Snapshots land in `backup/<BACKUP_TARGET>/` with the usual `dotfiles/`, `configs/`, `packages/` layout.
 
@@ -77,25 +77,24 @@ uv build
 Personal Mac daily sync (no sudo, no secrets):
 
 ```bash
-# Template: backup/<BACKUP_TARGET>/configs/launchagents/com.bsgrigorov.backup-mac.plist
-cp ~/dev/repos/zzz/backup/macbook-pro-2023/configs/launchagents/com.bsgrigorov.backup-mac.plist \
+# Canonical plist: local-services/services/backup-mac/dev.brslv.backup-mac.plist
+# Snapshot copy: backup/<BACKUP_TARGET>/configs/launchagents/dev.brslv.backup-mac.plist
+cp ~/dev/repos/zzz/local-services/services/backup-mac/dev.brslv.backup-mac.plist \
   ~/Library/LaunchAgents/
-launchctl bootout "gui/$(id -u)/com.bsgrigorov.backup-mac" 2>/dev/null || true
-launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.bsgrigorov.backup-mac.plist
+launchctl bootout "gui/$(id -u)/dev.brslv.backup-mac" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/dev.brslv.backup-mac.plist
 ```
+
+A leftover `com.bsgrigorov.backup-mac.plist` may still exist on disk from the old label. The loaded job is `dev.brslv.backup-mac`.
 
 Runs `scripts/scheduled-backup.sh` → plain `backup` (not `backup -s`) at **11:00** local time.
 
-Logs: `~/.local/log/` — `backup-mac.log`, `backup-mac.error.log`, plus launchd `backup-mac.launchd*.log`.
+Logs: `~/.local/log/` — `backup-mac.log`, `backup-mac.error.log`.
 
-Smoke test: `launchctl kickstart -kp "gui/$(id -u)/com.bsgrigorov.backup-mac"`
-
-## Weekly cron
-
-`zsh-env/tasks/crontab/weekly.sh` calls `backup`.
+Smoke test: `launchctl kickstart -kp "gui/$(id -u)/dev.brslv.backup-mac"`
 
 ## Related repos
 
 - `bootstrap` — owns the canonical `migrate-mac` restore skill
-- `kb/agents` — Cursor hooks/rules/skills (separate git push via `init.sh`)
+- `kb/agents-kit` — Cursor hooks/rules/skills (separate git push via `init.sh`)
 - `zsh-env` — shell config (separate git push)

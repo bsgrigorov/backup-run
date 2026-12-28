@@ -18,12 +18,12 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as tmp:
         local = Path(tmp) / "local.sh"
-        local.write_text('export BACKUP_TARGET=mac-consensys\n')
+        local.write_text('export BACKUP_TARGET=work-laptop-test\n')
         orig_local = config._LOCAL_SH
         config._LOCAL_SH = local
         os.environ.pop("BACKUP_TARGET", None)
         try:
-            assert config.get_backup_target() == "mac-consensys"
+            assert config.get_backup_target() == "work-laptop-test"
         finally:
             config._LOCAL_SH = orig_local
             config.get_backup_target.cache_clear()
